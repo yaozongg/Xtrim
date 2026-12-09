@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   go-core:
@@ -55,3 +56,8 @@ jobs:
       - run: xcodebuild -project WgSense.xcodeproj -scheme WgSense -configuration Debug build -destination 'platform=macOS' CODE_SIGN_IDENTITY="-" -derivedDataPath build
       - name: Verify native light and dark brand artwork
         run: zsh ../../tests/branding/check-appearance.sh build/Build/Products/Debug/Xtrim.app build/brand-checks
+      - name: Upload app for testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: Xtrim-debug-app
+          path: platforms/macos/build/Build/Products/Debug/Xtrim.app
